@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pasaporte Colombiano — Cancillería de Colombia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --amarillo: #FCD116;
+      --azul: #003087;
+      --rojo: #CE1126;
+      --azul-claro: #1A4FA0;
+      --azul-medio: #0050A0;
+      --crema: #F8F6F0;
+      --blanco: #FFFFFF;
+      --gris-claro: #F2F4F7;
+      --gris: #6B7280;
+      --gris-oscuro: #1F2937;
+      --negro: #0D1117;
+      --sombra: 0 4px 20px rgba(0,48,135,0.1);
+      --sombra-fuerte: 0 8px 40px rgba(0,48,135,0.18);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: var(--crema);
+      color: var(--gris-oscuro);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* BARRA GOB */
+    .barra-gov {
+      background: var(--azul);
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      padding: 7px 0;
+      text-align: center;
+    }
+    .barra-gov span { opacity: 0.8; }
+    .barra-gov strong { opacity: 1; color: var(--amarillo); }
+
+    /* HEADER */
+    header {
+      background: var(--blanco);
+      border-bottom: 5px solid var(--amarillo);
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: var(--sombra);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 14px; }
+    .escudo-col { width: 56px; height: 56px; flex-shrink: 0; }
+    .logo-text h1 {
+      font-family: 'Merriweather', serif;
+      font-size: 16px; font-weight: 900;
+      color: var(--azul); line-height: 1.2;
+    }
+    .logo-text p { font-size: 11px; color: var(--gris); text-transform: uppercase; letter-spacing: 0.08em; }
+    nav { display: flex; gap: 2px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none; font-size: 13px; font-weight: 600;
+      color: var(--gris-oscuro); padding: 7px 12px; border-radius: 5px;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a:hover { background: var(--azul); color: #fff; }
+
+    /* BANDA TRICOLOR */
+    .banda { height: 6px; background: linear-gradient(90deg, var(--amarillo) 40%, var(--azul) 40% 73%, var(--rojo) 73%); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--azul) 0%, #001d5c 55%, #000e33 100%);
+      color: #fff; padding: 88px 24px; text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(252,209,22,0.08) 0%, transparent 60%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(252,209,22,0.15); border: 1px solid rgba(252,209,22,0.5);
+      color: var(--amarillo); font-size: 11px; letter-spacing: 0.15em;
+      text-transform: uppercase; padding: 5px 18px; border-radius: 30px; margin-bottom: 22px;
+    }
+    .hero h2 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(30px, 5vw, 56px); font-weight: 900; line-height: 1.15; margin-bottom: 18px;
+    }
+    .hero h2 em { font-style: normal; color: var(--amarillo); }
+    .hero p { font-size: 17px; opacity: 0.82; max-width: 620px; margin: 0 auto 38px; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--amarillo); color: var(--negro);
+      font-weight: 700; font-size: 14px; padding: 13px 28px;
+      border-radius: 6px; text-decoration: none; letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #ffe44d; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: #fff; font-weight: 600; font-size: 14px;
+      padding: 13px 28px; border-radius: 6px; text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.35);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--amarillo); background: rgba(252,209,22,0.08); }
+
+    /* SECCIONES */
+    section { padding: 72px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--azul-medio); font-weight: 700; margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(24px, 3.5vw, 38px); font-weight: 900;
+      color: var(--negro); margin-bottom: 12px;
+    }
+    .section-sub { font-size: 16px; color: var(--gris); max-width: 620px; margin-bottom: 44px; }
+    .divider-amarillo { width: 52px; height: 4px; background: var(--amarillo); margin: 12px 0 30px; border-radius: 2px; }
+
+    /* TARJETAS */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--blanco); border-radius: 10px; padding: 28px;
+      box-shadow: var(--sombra); border-top: 4px solid transparent;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--sombra-fuerte); }
+    .card.azul { border-top-color: var(--azul); }
+    .card.amarillo { border-top-color: var(--amarillo); }
+    .card.rojo { border-top-color: var(--rojo); }
+    .card-icon { font-size: 34px; margin-bottom: 14px; display: block; }
+    .card h3 { font-family: 'Merriweather', serif; font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+    .card p { font-size: 14px; color: var(--gris); }
+
+    /* TIPOS */
+    .tipos-bg { background: var(--blanco); }
+    .tipos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; }
+    .tipo-card { background: var(--crema); border-radius: 12px; overflow: hidden; box-shadow: var(--sombra); transition: transform 0.2s; }
+    .tipo-card:hover { transform: translateY(-4px); }
+    .tipo-header { background: var(--azul); color: #fff; padding: 22px 24px; display: flex; align-items: center; gap: 14px; }
+    .tipo-header.amarillo-h { background: #8B6200; }
+    .tipo-header.rojo-h { background: var(--rojo); }
+    .tipo-header .tipo-icon { font-size: 28px; }
+    .tipo-header h3 { font-family: 'Merriweather', serif; font-size: 17px; font-weight: 700; }
+    .tipo-header p { font-size: 12px; opacity: 0.8; margin-top: 2px; }
+    .tipo-body { padding: 22px; }
+    .tipo-body ul { list-style: none; }
+    .tipo-body ul li {
+      padding: 7px 0; font-size: 14px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .tipo-body ul li:last-child { border-bottom: none; }
+    .tipo-body ul li::before { content: '✓'; color: var(--azul); font-weight: 700; flex-shrink: 0; }
+    .tipo-vigencia {
+      background: var(--azul); color: #fff; font-size: 13px; font-weight: 700;
+      padding: 6px 14px; border-radius: 20px; display: inline-block; margin-top: 14px;
+    }
+    .tipo-vigencia.am { background: #8B6200; }
+    .tipo-vigencia.ro { background: var(--rojo); }
+
+    /* REQUISITOS */
+    .req-bg { background: var(--gris-claro); }
+    .req-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 34px; }
+    .req-tab {
+      background: var(--blanco); border: 2px solid transparent; border-radius: 6px;
+      padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s; color: var(--gris-oscuro);
+    }
+    .req-tab.active, .req-tab:hover { border-color: var(--azul); background: var(--azul); color: #fff; }
+    .req-panel { display: none; }
+    .req-panel.active { display: block; }
+    .req-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .req-item {
+      background: var(--blanco); border-radius: 8px; padding: 20px;
+      display: flex; gap: 14px; align-items: flex-start; box-shadow: var(--sombra);
+    }
+    .req-num {
+      background: var(--azul); color: #fff; font-weight: 700; font-size: 13px;
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .req-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .req-item p { font-size: 13px; color: var(--gris); }
+
+    /* COSTOS */
+    .costos-bg { background: var(--blanco); }
+    .costos-table-wrap { overflow-x: auto; border-radius: 10px; box-shadow: var(--sombra); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    thead { background: var(--azul); color: #fff; }
+    thead th { padding: 16px 20px; text-align: left; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    tbody tr { border-bottom: 1px solid #E5E7EB; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--crema); }
+    tbody td { padding: 14px 20px; }
+    tbody td:last-child { font-weight: 700; color: var(--azul); }
+    .badge-tipo { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .badge-ord { background: #EBF0FF; color: var(--azul); }
+    .badge-urg { background: #FFF3E0; color: #B45309; }
+
+    /* PROCESO */
+    .proceso-bg { background: linear-gradient(135deg, #EEF2FF 0%, var(--crema) 100%); }
+    .steps-list { list-style: none; counter-reset: step; max-width: 860px; }
+    .steps-list li { counter-increment: step; display: flex; gap: 24px; margin-bottom: 32px; }
+    .steps-list li::before {
+      content: counter(step);
+      background: var(--azul); color: #fff;
+      font-family: 'Merriweather', serif; font-size: 18px; font-weight: 900;
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0,48,135,0.3);
+    }
+    .step-content h4 { font-family: 'Merriweather', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .step-content p { font-size: 14px; color: var(--gris); }
+    .step-tag { display: inline-block; background: var(--amarillo); color: var(--negro); font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-top: 8px; }
+
+    /* FAQ */
+    .faq-bg { background: var(--blanco); }
+    .faq-list { max-width: 860px; }
+    details { background: var(--crema); border-radius: 8px; margin-bottom: 12px; border: 1px solid #DDE0E8; overflow: hidden; }
+    details[open] { box-shadow: var(--sombra); }
+    summary {
+      padding: 18px 22px; font-weight: 700; font-size: 15px; cursor: pointer;
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-size: 22px; color: var(--azul); font-weight: 300; flex-shrink: 0; transition: transform 0.2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    .faq-answer { padding: 0 22px 18px; font-size: 14px; color: var(--gris); line-height: 1.8; }
+
+    /* ALERTAS */
+    .alerta { background: #FFFBEB; border-left: 4px solid var(--amarillo); border-radius: 6px; padding: 15px 20px; margin-bottom: 14px; font-size: 14px; }
+    .alerta strong { color: #92400E; }
+    .alerta-azul { background: #EFF6FF; border-left-color: var(--azul); }
+    .alerta-azul strong { color: var(--azul); }
+    .alerta-roja { background: #FFF1F2; border-left-color: var(--rojo); }
+    .alerta-roja strong { color: var(--rojo); }
+
+    /* PRIVACIDAD */
+    .privacidad-bg { background: var(--gris-claro); }
+    .privacidad-content {
+      max-width: 860px; background: var(--blanco);
+      border-radius: 12px; padding: 42px; box-shadow: var(--sombra);
+    }
+    .privacidad-content h3 {
+      font-family: 'Merriweather', serif; font-size: 18px; font-weight: 700;
+      color: var(--negro); margin: 28px 0 10px;
+      padding-bottom: 8px; border-bottom: 3px solid var(--amarillo);
+    }
+    .privacidad-content h3:first-child { margin-top: 0; }
+    .privacidad-content p { font-size: 14px; color: var(--gris); line-height: 1.9; margin-bottom: 12px; }
+    .privacidad-content ul { margin: 10px 0 14px 20px; font-size: 14px; color: var(--gris); line-height: 1.9; }
+
+    /* CONTACTO */
+    .contacto-bg { background: var(--azul); color: #fff; }
+    .contacto-bg .section-title { color: #fff; }
+    .contacto-bg .section-sub { color: rgba(255,255,255,0.7); }
+    .contacto-bg .divider-amarillo { background: var(--amarillo); }
+    .contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-top: 16px; }
+    .contact-card {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px; padding: 24px; text-align: center;
+    }
+    .contact-card .c-icon { font-size: 30px; margin-bottom: 10px; }
+    .contact-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .contact-card p { font-size: 13px; opacity: 0.8; }
+    .contact-card a { color: var(--amarillo); text-decoration: none; font-weight: 700; }
+
+    /* FOOTER */
+    footer { background: var(--negro); color: rgba(255,255,255,0.55); padding: 52px 24px 28px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; margin-bottom: 40px; }
+    .footer-brand h3 { font-family: 'Merriweather', serif; font-size: 16px; color: #fff; margin-bottom: 10px; }
+    .footer-brand p { font-size: 13px; line-height: 1.7; }
+    .footer-col h4 { color: var(--amarillo); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; font-weight: 700; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--amarillo); }
+    .footer-sep { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 24px; }
+    .footer-bottom { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-disclaimer { font-size: 12px; line-height: 1.75; max-width: 680px; color: rgba(255,255,255,0.38); }
+    .footer-disclaimer strong { color: rgba(255,255,255,0.62); }
+    .footer-flag { font-size: 13px; color: rgba(255,255,255,0.38); text-align: right; line-height: 1.8; }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      section { padding: 52px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- BARRA GOB -->
+<div class="barra-gov">
+  <span>República de Colombia &nbsp;|&nbsp; </span>
+  <strong>Cancillería de Colombia</strong>
+  <span> &nbsp;|&nbsp; cancilleria.gov.co</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <svg class="escudo-col" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="47" fill="#003087" stroke="#FCD116" stroke-width="3"/>
+        <!-- Banda tricolor Colombia -->
+        <rect x="18" y="30" width="64" height="13" fill="#FCD116"/>
+        <rect x="18" y="43" width="64" height="8" fill="#003087"/>
+        <rect x="18" y="51" width="64" height="8" fill="#CE1126"/>
+        <!-- Escudo simplificado -->
+        <polygon points="50,18 44,28 50,25 56,28" fill="#FCD116"/>
+        <text x="50" y="85" text-anchor="middle" font-size="6.5" fill="#FCD116" font-family="serif" font-weight="bold">REPÚBLICA DE COLOMBIA</text>
+      </svg>
+      <div class="logo-text">
+        <h1>Pasaporte Colombiano</h1>
+        <p>Cancillería de Colombia — Trámites Consulares</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#tipos">Tipos</a>
+      <a href="#requisitos">Requisitos</a>
+      <a href="#costos">Costos</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#preguntas">FAQ</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<div class="banda"></div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-badge">🇨🇴 Documento Oficial de Identidad y Viaje</div>
+  <h2>Tu <em>Pasaporte Colombiano</em>,<br/>tu identidad ante el mundo</h2>
+  <p>Información oficial sobre trámites, requisitos, costos y procedimientos para obtener o renovar tu pasaporte en cualquier sede de la Cancillería o consulado de Colombia.</p>
+  <div class="hero-btns">
+    <a href="#requisitos" class="btn-primary">Ver Requisitos</a>
+    <a href="#proceso" class="btn-outline">Cómo tramitarlo</a>
+  </div>
+</section>
+
+<div class="banda"></div>
+
+<!-- SECCIÓN 1: QUÉ ES -->
+<section id="que-es">
+  <div class="section-inner">
+    <p class="section-label">Información General</p>
+    <h2 class="section-title">¿Qué es el Pasaporte Colombiano?</h2>
+    <div class="divider-amarillo"></div>
+    <p class="section-sub">El pasaporte es el documento público de viaje expedido por el Estado colombiano que identifica y acredita la nacionalidad del titular ante autoridades de otros países.</p>
+    <div class="cards-grid">
+      <div class="card azul">
+        <span class="card-icon">📘</span>
+        <h3>Documento de Estado</h3>
+        <p>Emitido por la Cancillería de Colombia a través de la Unidad Administrativa Especial Migración Colombia. Es el único documento válido para viajes internacionales.</p>
+      </div>
+      <div class="card amarillo">
+        <span class="card-icon">🔐</span>
+        <h3>Tecnología de Punta</h3>
+        <p>Incorpora chip electrónico con datos biométricos (e-Passport), tinta de seguridad, hologramas, fibras invisibles bajo luz UV y elementos anti-falsificación de última generación.</p>
+      </div>
+      <div class="card rojo">
+        <span class="card-icon">✈️</span>
+        <h3>Acceso Global</h3>
+        <p>Reconocido en más de 190 países. Los colombianos tienen acceso sin visa a más de 100 destinos, incluyendo países de la Unión Europea, el espacio Schengen y varios de América Latina.</p>
+      </div>
+      <div class="card azul">
+        <span class="card-icon">👨‍👩‍👧</span>
+        <h3>Para Todo Colombiano</h3>
+        <p>Disponible para nacionales por nacimiento y por adopción, mayores y menores de edad. El trámite se puede realizar en Colombia o en cualquier consulado en el exterior.</p>
+      </div>
+      <div class="card amarillo">
+        <span class="card-icon">💻</span>
+        <h3>Datos Biométricos</h3>
+        <p>Incluye fotografía digital, huellas dactilares de los dos índices y firma electrónica, almacenados en el chip conforme a estándares internacionales de la ICAO.</p>
+      </div>
+      <div class="card rojo">
+        <span class="card-icon">📍</span>
+        <h3>Red de Atención</h3>
+        <p>Tramítalo en las sedes de Migración Colombia en todo el país, en el Centro de Tramitación de Pasaportes de Bogotá o en más de 60 consulados colombianos en el mundo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 2: TIPOS -->
+<section id="tipos" class="tipos-bg">
+  <div class="section-inner">
+    <p class="section-label">Clasificación</p>
+    <h2 class="section-title">Tipos de Pasaporte</h2>
+    <div class="divider-amarillo"></div>
+    <p class="section-sub">El Estado colombiano emite distintas categorías de pasaporte según el perfil del solicitante y la naturaleza del viaje.</p>
+    <div class="tipos-grid">
+      <div class="tipo-card">
+        <div class="tipo-header">
+          <span class="tipo-icon">📗</span>
+          <div>
+            <h3>Pasaporte Ordinario</h3>
+            <p>Para ciudadanos colombianos en general</p>
+          </div>
+        </div>
+        <div class="tipo-body">
+          <ul>
+            <li>Para viajes de turismo, estudio, negocios o trabajo</li>
+            <li>Disponible para mayores y menores de edad</li>
+            <li>Formato electrónico con chip biométrico</li>
+            <li>Se tramita en sedes de Migración Colombia</li>
+            <li>Color azul marino con escudo de Colombia</li>
+          </ul>
+          <span class="tipo-vigencia">Vigencia: 5 años (adulto) / 3 años (menor)</span>
+        </div>
+      </div>
+      <div class="tipo-card">
+        <div class="tipo-header amarillo-h">
+          <span class="tipo-icon">📒</span>
+          <div>
+            <h3>Pasaporte Oficial</h3>
+            <p>Para servidores públicos en misión oficial</p>
+          </div>
+        </div>
+        <div class="tipo-body">
+          <ul>
+            <li>Exclusivo para funcionarios del Estado en comisión</li>
+            <li>Emitido únicamente por la Cancillería</li>
+            <li>Requiere aval de la entidad pública empleadora</li>
+            <li>No puede ser utilizado para viajes particulares</li>
+            <li>Color verde oscuro diferenciado</li>
+          </ul>
+          <span class="tipo-vigencia am">Vigencia: según la comisión oficial</span>
+        </div>
+      </div>
+      <div class="tipo-card">
+        <div class="tipo-header rojo-h">
+          <span class="tipo-icon">📕</span>
+          <div>
+            <h3>Pasaporte Diplomático</h3>
+            <p>Para personal del cuerpo diplomático</p>
+          </div>
+        </div>
+        <div class="tipo-body">
+          <ul>
+            <li>Embajadores, cónsules y agentes diplomáticos</li>
+            <li>Familiares de primer grado autorizados</li>
+            <li>Otorga inmunidad diplomática y privilegios consulares</li>
+            <li>Exclusivamente gestionado por la Cancillería</li>
+            <li>Color rojo granate con sello diplomático</li>
+          </ul>
+          <span class="tipo-vigencia ro">Vigencia: máx. 4 años o término del cargo</span>
+        </div>
+      </div>
+    </div>
+    <br/>
+    <div class="alerta">
+      <strong>⚠️ Nota:</strong> Los pasaportes oficial y diplomático solo los puede gestionar la Cancillería de Colombia. Los ciudadanos del común únicamente pueden solicitar el pasaporte ordinario a través de Migración Colombia.
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 3: REQUISITOS -->
+<section id="requisitos" class="req-bg">
+  <div class="section-inner">
+    <p class="section-label">Documentación Necesaria</p>
+    <h2 class="section-title">Requisitos por Tipo de Trámite</h2>
+    <div class="divider-amarillo"></div>
+    <p class="section-sub">Los documentos requeridos varían según si es primera vez, renovación, menor de edad o colombiano por adopción. Verifica tu caso antes de acudir.</p>
+
+    <div class="req-tabs">
+      <button class="req-tab active" onclick="showReq('adulto')">Primera vez — Adulto</button>
+      <button class="req-tab" onclick="showReq('renovacion')">Renovación</button>
+      <button class="req-tab" onclick="showReq('menor')">Menores de edad</button>
+      <button class="req-tab" onclick="showReq('adopcion')">Por Adopción</button>
+    </div>
+
+    <div id="req-adulto" class="req-panel active">
+      <div class="req-grid">
+        <div class="req-item"><div class="req-num">1</div><div><h4>Cédula de Ciudadanía original</h4><p>Documento de identidad vigente. Debe estar en buen estado y ser legible. No se aceptan fotocopias.</p></div></div>
+        <div class="req-item"><div class="req-num">2</div><div><h4>Registro Civil de Nacimiento</h4><p>Copia auténtica reciente. No se requiere si el solicitante ya posee cédula de ciudadanía con número actualizado.</p></div></div>
+        <div class="req-item"><div class="req-num">3</div><div><h4>Pago de derechos de trámite</h4><p>Recibo de pago generado en el sistema de Migración Colombia. Se realiza en línea o en puntos de pago autorizados antes de la cita.</p></div></div>
+        <div class="req-item"><div class="req-num">4</div><div><h4>Registro en el sistema en línea</h4><p>Diligencia el formulario de solicitud en el portal de Migración Colombia y agenda tu cita antes de acudir a la sede.</p></div></div>
+        <div class="req-item"><div class="req-num">5</div><div><h4>Fotografía digital</h4><p>Se captura directamente en la sede durante la cita. No se acepta fotografía propia ni de estudio externo.</p></div></div>
+        <div class="req-item"><div class="req-num">6</div><div><h4>Libreta militar (si aplica)</h4><p>Hombres mayores de 18 años deben presentar libreta militar o documento que acredite la situación militar definida.</p></div></div>
+      </div>
+    </div>
+
+    <div id="req-renovacion" class="req-panel">
+      <div class="req-grid">
+        <div class="req-item"><div class="req-num">1</div><div><h4>Pasaporte anterior</h4><p>El pasaporte vigente, próximo a vencer o vencido. Si fue robado o extraviado, presentar denuncia ante autoridad competente.</p></div></div>
+        <div class="req-item"><div class="req-num">2</div><div><h4>Cédula de Ciudadanía</h4><p>Documento original vigente. En caso de cambio de datos (nombre, estado civil), se debe presentar el soporte del cambio.</p></div></div>
+        <div class="req-item"><div class="req-num">3</div><div><h4>Pago de derechos</h4><p>Recibo de pago previo al trámite. Los costos son los mismos que para primera vez.</p></div></div>
+        <div class="req-item"><div class="req-num">4</div><div><h4>Cita en línea</h4><p>Agenda tu cita en el portal oficial de Migración Colombia. Selecciona la sede más cercana y el horario disponible.</p></div></div>
+        <div class="req-item"><div class="req-num">5</div><div><h4>Libreta militar (hombres)</h4><p>Vigente y con situación militar definida. No necesaria si ya fue presentada en trámites anteriores y el número de cédula no cambió.</p></div></div>
+      </div>
+    </div>
+
+    <div id="req-menor" class="req-panel">
+      <div class="req-grid">
+        <div class="req-item"><div class="req-num">1</div><div><h4>Registro Civil de Nacimiento</h4><p>Original o copia auténtica reciente con los datos del menor y de ambos padres claramente identificados.</p></div></div>
+        <div class="req-item"><div class="req-num">2</div><div><h4>Tarjeta de Identidad (si la tiene)</h4><p>Para menores de 7 a 17 años que ya posean tarjeta de identidad colombiana.</p></div></div>
+        <div class="req-item"><div class="req-num">3</div><div><h4>Cédulas de los padres o tutores</h4><p>Documentos de identidad originales de quienes ejerzan la patria potestad del menor.</p></div></div>
+        <div class="req-item"><div class="req-num">4</div><div><h4>Autorización de ambos padres</h4><p>Si solo asiste uno de los padres, debe presentar autorización autenticada por notaría del padre o madre ausente, o sentencia judicial.</p></div></div>
+        <div class="req-item"><div class="req-num">5</div><div><h4>Comparecencia del menor</h4><p>El menor debe presentarse físicamente en la sede para la captura de fotografía y huellas dactilares.</p></div></div>
+        <div class="req-item"><div class="req-num">6</div><div><h4>Pago de derechos</h4><p>Mismo proceso que para adultos. No hay exención por ser menor de edad, salvo condiciones especiales de vulnerabilidad.</p></div></div>
+      </div>
+    </div>
+
+    <div id="req-adopcion" class="req-panel">
+      <div class="req-grid">
+        <div class="req-item"><div class="req-num">1</div><div><h4>Carta de Naturaleza o Resolución de Adopción</h4><p>Documento original expedido por el Ministerio de Relaciones Exteriores o sentencia de adopción debidamente ejecutoriada.</p></div></div>
+        <div class="req-item"><div class="req-num">2</div><div><h4>Cédula de Extranjería o cédula de ciudadanía</h4><p>Si ya obtuvo la cédula de ciudadanía colombiana, esta reemplaza cualquier otro documento de identidad.</p></div></div>
+        <div class="req-item"><div class="req-num">3</div><div><h4>Pasaporte del país de origen (si aplica)</h4><p>Para acreditación de identidad previa a la adopción de la ciudadanía colombiana.</p></div></div>
+        <div class="req-item"><div class="req-num">4</div><div><h4>Registro Civil de Nacimiento colombiano</h4><p>Expedido por la Registraduría Nacional del Estado Civil después de completar el proceso de naturalización.</p></div></div>
+        <div class="req-item"><div class="req-num">5</div><div><h4>Pago de derechos</h4><p>Igual al proceso ordinario. No existe tarifa diferenciada por naturalización.</p></div></div>
+      </div>
+    </div>
+
+    <br/>
+    <div class="alerta alerta-roja">
+      <strong>⚠️ Importante:</strong> Los documentos extranjeros deben apostillarse y traducirse al español por traductor oficial acreditado ante el Ministerio de Relaciones Exteriores. Migración Colombia puede solicitar documentación adicional a su criterio.
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 4: COSTOS -->
+<section id="costos" class="costos-bg">
+  <div class="section-inner">
+    <p class="section-label">Tarifas Oficiales</p>
+    <h2 class="section-title">Costos y Vigencias</h2>
+    <div class="divider-amarillo"></div>
+    <p class="section-sub">Las tarifas son fijadas por el Gobierno Nacional y se actualizan periódicamente. Los valores indicados son de referencia; verifica el monto exacto en el portal de Migración Colombia.</p>
+
+    <div class="costos-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo de Solicitante</th>
+            <th>Vigencia</th>
+            <th>Modalidad</th>
+            <th>Tiempo de Entrega</th>
+            <th>Costo aprox.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Adulto (18+ años)</strong></td>
+            <td>5 años</td>
+            <td><span class="badge-tipo badge-ord">Ordinario</span></td>
+            <td>5 días hábiles</td>
+            <td>$246.000 COP</td>
+          </tr>
+          <tr>
+            <td><strong>Adulto (18+ años)</strong></td>
+            <td>5 años</td>
+            <td><span class="badge-tipo badge-urg">Urgente</span></td>
+            <td>1 día hábil</td>
+            <td>$492.000 COP</td>
+          </tr>
+          <tr>
+            <td><strong>Menor (0–17 años)</strong></td>
+            <td>3 años</td>
+            <td><span class="badge-tipo badge-ord">Ordinario</span></td>
+            <td>5 días hábiles</td>
+            <td>$246.000 COP</td>
+          </tr>
+          <tr>
+            <td><strong>Menor (0–17 años)</strong></td>
+            <td>3 años</td>
+            <td><span class="badge-tipo badge-urg">Urgente</span></td>
+            <td>1 día hábil</td>
+            <td>$492.000 COP</td>
+          </tr>
+          <tr>
+            <td><strong>Adulto — Exterior</strong></td>
+            <td>5 años</td>
+            <td><span class="badge-tipo badge-ord">Ordinario</span></td>
+            <td>5–10 días hábiles</td>
+            <td>USD $63 aprox.</td>
+          </tr>
+          <tr>
+            <td><strong>Adulto — Exterior</strong></td>
+            <td>5 años</td>
+            <td><span class="badge-tipo badge-urg">Urgente</span></td>
+            <td>2–3 días hábiles</td>
+            <td>USD $126 aprox.</td>
+          </tr>
+          <tr>
+            <td><strong>Corrección de datos</strong></td>
+            <td>5 años</td>
+            <td><span class="badge-tipo badge-ord">Ordinario</span></td>
+            <td>5 días hábiles</td>
+            <td>$246.000 COP</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <br/>
+    <div class="alerta">
+      <strong>💡 Exenciones:</strong> Las víctimas del conflicto armado inscritas en el RUV tienen derecho al pasaporte gratuito una vez cada 5 años. Consulta los requisitos adicionales en cualquier sede de Migración Colombia.
+    </div>
+    <div class="alerta alerta-azul">
+      <strong>💳 Formas de pago:</strong> El pago se realiza exclusivamente a través del portal web de Migración Colombia, en puntos de pago autorizados (Davivienda, Bancolombia, Efecty) o mediante PSE. <u>No se recibe dinero en efectivo en las sedes.</u>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 5: PROCESO -->
+<section id="proceso" class="proceso-bg">
+  <div class="section-inner">
+    <p class="section-label">Guía Paso a Paso</p>
+    <h2 class="section-title">¿Cómo tramitar tu pasaporte?</h2>
+    <div class="divider-amarillo"></div>
+    <p class="section-sub">Sigue este proceso para obtener tu pasaporte colombiano de forma rápida y sin contratiempos.</p>
+
+    <ol class="steps-list">
+      <li>
+        <div class="step-content">
+          <h4>Regístrate y agenda tu cita en línea</h4>
+          <p>Ingresa al portal <strong>migracioncolombia.gov.co</strong>, crea tu usuario, diligencia el formulario de solicitud y agenda una cita en la sede más cercana a tu ciudad. Las citas se abren con anticipación limitada.</p>
+          <span class="step-tag">⏱ 10–15 min</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-content">
+          <h4>Realiza el pago de derechos</h4>
+          <p>Genera tu recibo de pago en el sistema en línea y cancela a través de PSE, Efecty, Bancolombia o Davivienda. <strong>Guarda el comprobante</strong>: es imprescindible el día de la cita.</p>
+          <span class="step-tag">💳 Pago previo obligatorio</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-content">
+          <h4>Reúne y verifica tu documentación</h4>
+          <p>Revisa la lista de requisitos correspondiente a tu caso. Verifica que todos los documentos estén vigentes, en buen estado y sin enmendaduras. Los documentos incompletos no son recibidos.</p>
+          <span class="step-tag">📋 Revisión previa</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-content">
+          <h4>Preséntate en la sede de Migración Colombia</h4>
+          <p>Acude puntualmente a tu cita con todos los documentos originales y el comprobante de pago. El funcionario verificará tu información, tomará tu fotografía digital y registrará tus huellas dactilares.</p>
+          <span class="step-tag">🏛 En persona</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-content">
+          <h4>Seguimiento del trámite</h4>
+          <p>Recibirás un número de radicado para hacer seguimiento en línea. El tiempo de producción es de <strong>5 días hábiles</strong> para modalidad ordinaria y <strong>1 día hábil</strong> para urgente.</p>
+          <span class="step-tag">🔎 Rastreo en línea</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-content">
+          <h4>Recoge o recibe tu pasaporte</h4>
+          <p>Puedes recoger el pasaporte en la misma sede donde lo tramitaste o solicitar el envío a domicilio mediante Servientrega (costo adicional). Para el recogido presencial, el titular debe presentar su cédula.</p>
+          <span class="step-tag">✅ Entrega o domicilio</span>
+        </div>
+      </li>
+    </ol>
+
+    <div class="alerta alerta-azul">
+      <strong>🌐 Trámite en el exterior:</strong> Si resides fuera de Colombia, puedes solicitar tu pasaporte en el consulado colombiano de tu jurisdicción. Los tiempos de entrega y costos varían por país. Consulta el directorio consular en <strong>cancilleria.gov.co</strong>.
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 6: VIGENCIA Y CONDICIONES -->
+<section id="vigencia">
+  <div class="section-inner">
+    <p class="section-label">Políticas de Uso</p>
+    <h2 class="section-title">Vigencia, Condiciones y Restricciones</h2>
+    <div class="divider-amarillo"></div>
+    <p class="section-sub">Es responsabilidad del titular conocer las condiciones de uso, obligaciones y limitaciones asociadas al documento.</p>
+    <div class="cards-grid">
+      <div class="card azul">
+        <span class="card-icon">📅</span>
+        <h3>Vigencia Mínima al Viajar</h3>
+        <p>Muchos países exigen que el pasaporte tenga al menos <strong>6 meses de vigencia residual</strong> al ingresar. Se recomienda renovar con al menos un año de anticipación al vencimiento.</p>
+      </div>
+      <div class="card amarillo">
+        <span class="card-icon">🚫</span>
+        <h3>Causas de Cancelación</h3>
+        <p>El pasaporte puede ser cancelado por: reporte de robo o extravío, irregularidades en la expedición, fallecimiento del titular, decisión judicial o pérdida de la nacionalidad colombiana.</p>
+      </div>
+      <div class="card rojo">
+        <span class="card-icon">🔒</span>
+        <h3>Documento Intransferible</h3>
+        <p>El pasaporte es estrictamente personal e intransferible. Prestarlo, alterarlo o utilizarlo en beneficio de terceros constituye un delito tipificado en el Código Penal colombiano.</p>
+      </div>
+      <div class="card azul">
+        <span class="card-icon">✏️</span>
+        <h3>Cambio de Datos</h3>
+        <p>Ante cambio de nombre, apellido o estado civil, debe tramitarse un nuevo pasaporte presentando el documento que acredite el cambio ante la Registraduría o entidad competente.</p>
+      </div>
+      <div class="card amarillo">
+        <span class="card-icon">🆘</span>
+        <h3>Robo o Extravío</h3>
+        <p>Reporta inmediatamente en la sede de Migración Colombia o en el consulado más cercano. En el exterior, el consulado puede expedir un documento de viaje de emergencia para tu retorno.</p>
+      </div>
+      <div class="card rojo">
+        <span class="card-icon">⚖️</span>
+        <h3>Marco Legal</h3>
+        <p>Regulado por el Decreto 1067 de 2015, la Resolución 3167 de 2019 de Migración Colombia, la Ley 991 de 2005 y los tratados internacionales en materia de documentos de viaje suscritos por Colombia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 7: FAQ -->
+<section id="preguntas" class="faq-bg">
+  <div class="section-inner">
+    <p class="section-label">Dudas Frecuentes</p>
+    <h2 class="section-title">Preguntas Frecuentes</h2>
+    <div class="divider-amarillo"></div>
+    <div class="faq-list">
+      <details open>
+        <summary>¿Con cuánta anticipación debo renovar mi pasaporte colombiano?</summary>
+        <div class="faq-answer">Se recomienda iniciar el trámite de renovación al menos 6 meses antes del vencimiento. Recuerda que la mayoría de los países exigen que el pasaporte tenga al menos 6 meses de vigencia residual al momento del ingreso. Esperar al último momento puede impedir tu viaje.</div>
+      </details>
+      <details>
+        <summary>¿Puedo tramitar el pasaporte en una ciudad diferente a la de mi nacimiento?</summary>
+        <div class="faq-answer">Sí. Migración Colombia tiene sedes en los principales municipios del país. Puedes acudir a cualquiera de ellas sin importar tu lugar de nacimiento o domicilio. Si resides en el exterior, debes acudir al consulado colombiano de tu circunscripción.</div>
+      </details>
+      <details>
+        <summary>¿El pasaporte se puede recoger a domicilio?</summary>
+        <div class="faq-answer">Sí. Migración Colombia ofrece el servicio de envío a domicilio a través de Servientrega con un costo adicional. Al momento de realizar el trámite, podrás indicar si deseas recogerlo en la sede o recibirlo en tu domicilio registrado.</div>
+      </details>
+      <details>
+        <summary>¿Qué hago si pierdo el pasaporte en el extranjero?</summary>
+        <div class="faq-answer">Debes acudir de inmediato al consulado o embajada de Colombia más cercana. Allí pueden expedir un Documento de Viaje de Emergencia o Salvo-Conducto que te permite regresar al país. También es recomendable interponer una denuncia ante las autoridades locales.</div>
+      </details>
+      <details>
+        <summary>¿Cuánto tiempo tengo para recoger el pasaporte después de estar listo?</summary>
+        <div class="faq-answer">Una vez notificado de que el pasaporte está disponible, tienes 90 días calendario para recogerlo o solicitarlo a domicilio. Transcurrido ese plazo sin ser reclamado, el pasaporte puede ser destruido y será necesario iniciar un nuevo trámite con el pago correspondiente.</div>
+      </details>
+      <details>
+        <summary>¿Mi pasaporte vencido sirve como identificación en Colombia?</summary>
+        <div class="faq-answer">Un pasaporte vencido puede ser aceptado como identificación en algunos contextos internos, pero no tiene validez como documento de viaje internacional. Para vuelos o trámites oficiales que requieran documento de viaje, el pasaporte debe estar vigente.</div>
+      </details>
+      <details>
+        <summary>¿Las víctimas del conflicto armado tienen algún beneficio?</summary>
+        <div class="faq-answer">Sí. Las personas inscritas en el Registro Único de Víctimas (RUV) tienen derecho a la expedición gratuita del pasaporte ordinario una vez cada 5 años. Deben presentar la certificación de inclusión en el RUV emitida por la Unidad para las Víctimas.</div>
+      </details>
+      <details>
+        <summary>¿Puedo tener dos pasaportes colombianos vigentes simultáneamente?</summary>
+        <div class="faq-answer">No está permitido de forma general. Sin embargo, en casos excepcionales debidamente justificados —por ejemplo, para personas que viajan constantemente a países con conflictos diplomáticos entre sí— se puede solicitar un segundo pasaporte con autorización especial de Migración Colombia.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 8: PRIVACIDAD -->
+<section id="privacidad" class="privacidad-bg">
+  <div class="section-inner">
+    <p class="section-label">Protección de Datos Personales</p>
+    <h2 class="section-title">Aviso de Privacidad y Política de Datos</h2>
+    <div class="divider-amarillo"></div>
+
+    <div class="privacidad-content">
+      <h3>1. Responsable del Tratamiento</h3>
+      <p>La Unidad Administrativa Especial Migración Colombia, con domicilio en la Avenida Calle 26 No. 69-76, Torre 1, Piso 14, Bogotá D.C., es la entidad responsable del tratamiento de los datos personales recopilados durante el trámite de pasaporte, en cumplimiento de la Ley 1581 de 2012 y sus decretos reglamentarios.</p>
+
+      <h3>2. Datos Personales Recopilados</h3>
+      <p>Para la emisión del pasaporte colombiano, Migración Colombia recopila las siguientes categorías de datos:</p>
+      <ul>
+        <li>Datos de identificación: nombre completo, número de documento, fecha y lugar de nacimiento, nacionalidad, sexo.</li>
+        <li>Datos de contacto: dirección de residencia, teléfono de contacto, correo electrónico.</li>
+        <li>Datos biométricos (datos sensibles): fotografía digital, huellas dactilares de los dos índices, firma electrónica.</li>
+        <li>Datos de pagos: referencia de transacción y comprobante de pago de derechos.</li>
+        <li>Datos documentales: información contenida en los documentos presentados como soporte del trámite.</li>
+      </ul>
+
+      <h3>3. Finalidades del Tratamiento</h3>
+      <p>Los datos personales son tratados exclusivamente para las siguientes finalidades:</p>
+      <ul>
+        <li>Verificar la identidad y nacionalidad del solicitante.</li>
+        <li>Expedir, renovar, cancelar o anular el pasaporte colombiano.</li>
+        <li>Mantener el Registro Nacional de Pasaportes actualizado.</li>
+        <li>Prevenir el fraude documental, la suplantación de identidad y la falsificación.</li>
+        <li>Cumplir obligaciones legales y requerimientos de autoridades judiciales o administrativas colombianas y extranjeras.</li>
+        <li>Estadísticas anonimizadas de gestión institucional (sin identificación del titular).</li>
+      </ul>
+
+      <h3>4. Tratamiento de Datos Sensibles (Biométricos)</h3>
+      <p>Los datos biométricos son considerados datos sensibles conforme a la Ley 1581 de 2012. Su recopilación se realiza con base legal en el cumplimiento de una función estatal y no requiere del consentimiento libre del titular en este contexto. Dichos datos no serán utilizados para finalidades comerciales, de mercadotecnia ni serán cedidos a terceros sin autorización legal expresa.</p>
+
+      <h3>5. Transferencia Internacional de Datos</h3>
+      <p>Colombia comparte información de pasaportes con organismos internacionales como la INTERPOL, la ICAO y los servicios de inmigración de países con convenios vigentes, exclusivamente para verificación de identidad en frontera y seguridad internacional. Esta transferencia se realiza bajo marcos legales y acuerdos de confidencialidad.</p>
+
+      <h3>6. Medidas de Seguridad</h3>
+      <p>Migración Colombia implementa medidas técnicas, administrativas y físicas de seguridad para proteger los datos personales, incluyendo cifrado de la información almacenada en el chip del pasaporte, acceso restringido a bases de datos, auditorías periódicas de sistemas y protocolos de respuesta a incidentes de seguridad.</p>
+
+      <h3>7. Derechos del Titular (Habeas Data)</h3>
+      <p>Como titular de los datos personales, tienes los siguientes derechos consagrados en la Ley 1581 de 2012:</p>
+      <ul>
+        <li><strong>Acceso:</strong> Conocer qué datos personales tuyos reposan en las bases de datos de Migración Colombia.</li>
+        <li><strong>Actualización y Rectificación:</strong> Solicitar la corrección de datos inexactos o incompletos.</li>
+        <li><strong>Supresión:</strong> Solicitar la eliminación de tus datos cuando no sean necesarios para los fines del tratamiento.</li>
+        <li><strong>Queja:</strong> Presentar quejas ante la Superintendencia de Industria y Comercio (SIC) si consideras que tus derechos han sido vulnerados.</li>
+      </ul>
+      <p>Para ejercer estos derechos, puedes radicar una solicitud en la Oficina de Atención al Ciudadano de Migración Colombia o a través del correo <strong>protecciondedatos@migracioncolombia.gov.co</strong>.</p>
+
+      <h3>8. Uso del Portal Web y Cookies</h3>
+      <p>El portal de Migración Colombia utiliza cookies de sesión para garantizar la seguridad del trámite en línea. No se utilizan cookies de seguimiento publicitario. Los datos de navegación son tratados de forma anonimizada con fines estadísticos y de mejora del servicio.</p>
+
+      <h3>9. Vigencia y Modificaciones</h3>
+      <p>Este aviso de privacidad puede actualizarse en cualquier momento. Las modificaciones serán publicadas en el portal oficial <strong>migracioncolombia.gov.co</strong>. Se recomienda revisarlo periódicamente para conocer el tratamiento actual de sus datos.</p>
+
+      <h3>10. Contacto del Responsable</h3>
+      <p>
+        📧 <strong>protecciondedatos@migracioncolombia.gov.co</strong><br/>
+        📞 <strong>601 594 3696</strong> — Bogotá D.C.<br/>
+        📞 <strong>01 8000 52 0052</strong> — Línea gratuita nacional<br/>
+        🌐 <strong>migracioncolombia.gov.co</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 9: CONTACTO -->
+<section id="contacto" class="contacto-bg">
+  <div class="section-inner">
+    <p class="section-label" style="color:rgba(255,255,255,0.55)">Atención al Ciudadano</p>
+    <h2 class="section-title">Contacto y Canales de Atención</h2>
+    <div class="divider-amarillo"></div>
+    <p class="section-sub">Comunícate con Migración Colombia o la Cancillería a través de los siguientes canales oficiales disponibles.</p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="c-icon">📞</div>
+        <h4>Línea Nacional Gratuita</h4>
+        <p><a href="tel:018000520052">01 8000 52 0052</a><br/>Lun–Vie 7:00–22:00 hrs.<br/>Sáb 8:00–16:00 hrs.</p>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">🌐</div>
+        <h4>Portal de Citas</h4>
+        <p><a href="#">migracioncolombia.gov.co</a><br/>Agenda y gestiona tu cita<br/>disponible 24/7</p>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">📧</div>
+        <h4>Correo de Atención</h4>
+        <p><a href="#">contactenos@migracioncolombia.gov.co</a><br/>Respuesta en 5 días<br/>hábiles</p>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">📍</div>
+        <h4>Sedes en Colombia</h4>
+        <p>Presencia en más de<br/>30 ciudades del país<br/><a href="#">Ver directorio de sedes</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">🏛</div>
+        <h4>Red Consular</h4>
+        <p>Más de 60 consulados<br/>en el mundo<br/><a href="#">Directorio consular</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Pasaporte Colombiano — Información Oficial</h3>
+        <p>Portal informativo sobre el trámite de pasaportes en Colombia. La información está basada en los lineamientos publicados por Migración Colombia y la Cancillería de la República.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Trámites</h4>
+        <ul>
+          <li><a href="#tipos">Tipos de pasaporte</a></li>
+          <li><a href="#requisitos">Requisitos</a></li>
+          <li><a href="#costos">Costos y vigencias</a></li>
+          <li><a href="#proceso">Proceso paso a paso</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Información</h4>
+        <ul>
+          <li><a href="#que-es">¿Qué es el pasaporte?</a></li>
+          <li><a href="#vigencia">Condiciones de uso</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          <li><a href="#privacidad">Aviso de privacidad</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Portales Oficiales</h4>
+        <ul>
+          <li><a href="#">migracioncolombia.gov.co</a></li>
+          <li><a href="#">cancilleria.gov.co</a></li>
+          <li><a href="#">gov.co</a></li>
+          <li><a href="#">registraduria.gov.co</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-sep"/>
+    <div class="footer-bottom">
+      <div class="footer-disclaimer">
+        <strong>⚠️ Sitio completamente informativo y sin ánimo de lucro.</strong> Esta página ha sido elaborada con fines educativos e informativos únicamente. No es un portal oficial del Gobierno de Colombia ni de Migración Colombia. No recaba datos personales, no gestiona trámites ni realiza cobros de ninguna clase. Para realizar cualquier trámite oficial de pasaporte, acuda exclusivamente a <strong>migracioncolombia.gov.co</strong> o a las sedes autorizadas de Migración Colombia. La información puede no estar completamente actualizada; verifique siempre en las fuentes oficiales antes de iniciar cualquier gestión.
+      </div>
+      <div class="footer-flag">
+        🇨🇴<br/>República de<br/>Colombia<br/>
+        <span style="font-size:11px;opacity:0.4;">© 2026</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function showReq(tab) {
+    document.querySelectorAll('.req-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.req-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('req-' + tab).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
